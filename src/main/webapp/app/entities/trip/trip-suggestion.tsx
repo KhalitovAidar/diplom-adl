@@ -35,7 +35,7 @@ const TripSuggestion = () => {
       } else {
         setResult(response.data);
       }
-    } catch (e) {
+    } catch {
       setNotFound(true);
     } finally {
       setLoading(false);
@@ -47,7 +47,12 @@ const TripSuggestion = () => {
       <h4>Подбор транспортного средства</h4>
       <div className="mb-2">
         <label className="form-label">ID маршрута</label>
-        <input className="form-control" type="number" value={form.routeId} onChange={e => handleChange('routeId', Number(e.target.value))} />
+        <input
+          className="form-control"
+          type="number"
+          value={form.routeId}
+          onChange={e => handleChange('routeId', Number(e.target.value))}
+        />
       </div>
       <div className="mb-2">
         <label className="form-label">Дата рейса</label>
@@ -55,7 +60,12 @@ const TripSuggestion = () => {
       </div>
       <div className="mb-3">
         <label className="form-label">Время отправления</label>
-        <input className="form-control" type="time" value={form.departureTime} onChange={e => handleChange('departureTime', e.target.value)} />
+        <input
+          className="form-control"
+          type="time"
+          value={form.departureTime}
+          onChange={e => handleChange('departureTime', e.target.value)}
+        />
       </div>
       <button className="btn btn-primary" onClick={suggestVehicle} disabled={loading}>
         {loading ? 'Подбор...' : 'Подобрать ТС'}

@@ -1,6 +1,8 @@
 package com.transport.system.repository;
 
 import com.transport.system.domain.Route;
+import com.transport.system.domain.enumeration.RouteType;
+import java.util.List;
 import org.springframework.data.jpa.repository.*;
 import org.springframework.stereotype.Repository;
 
@@ -9,4 +11,7 @@ import org.springframework.stereotype.Repository;
  */
 @SuppressWarnings("unused")
 @Repository
-public interface RouteRepository extends JpaRepository<Route, Long> {}
+public interface RouteRepository extends JpaRepository<Route, Long> {
+    // Поиск маршрутов по типу.
+    List<Route> findByRouteType(RouteType routeType);
+}

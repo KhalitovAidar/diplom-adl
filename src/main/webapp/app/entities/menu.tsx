@@ -24,6 +24,9 @@ const EntitiesMenu = () => {
       <MenuItem icon="asterisk" to="/trip">
         Trip
       </MenuItem>
+      <MenuItem icon="asterisk" to="/trip/suggestion">
+        Trip Suggestion
+      </MenuItem>
       <MenuItem icon="asterisk" to="/waybill">
         Waybill
       </MenuItem>

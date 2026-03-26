@@ -3,14 +3,14 @@ import { Route } from 'react-router';
 
 import ErrorBoundaryRoutes from 'app/shared/error/error-boundary-routes';
 
-import Route from './route';
+import RouteList from './route';
 import RouteDeleteDialog from './route-delete-dialog';
 import RouteDetail from './route-detail';
 import RouteUpdate from './route-update';
 
 const RouteRoutes = () => (
   <ErrorBoundaryRoutes>
-    <Route index element={<Route />} />
+    <Route index element={<RouteList />} />
     <Route path="new" element={<RouteUpdate />} />
     <Route path=":id">
       <Route index element={<RouteDetail />} />

@@ -5,7 +5,7 @@ import ErrorBoundaryRoutes from 'app/shared/error/error-boundary-routes';
 
 import Driver from './driver';
 import Event from './event';
-import Route from './route';
+import RouteEntity from './route';
 import RouteStop from './route-stop';
 import Stop from './stop';
 import Trip from './trip';
@@ -20,7 +20,7 @@ export default () => {
         {/* prettier-ignore */}
         <Route path="/vehicle/*" element={<Vehicle />} />
         <Route path="/driver/*" element={<Driver />} />
-        <Route path="/route/*" element={<Route />} />
+        <Route path="/route/*" element={<RouteEntity />} />
         <Route path="/stop/*" element={<Stop />} />
         <Route path="/route-stop/*" element={<RouteStop />} />
         <Route path="/trip/*" element={<Trip />} />
