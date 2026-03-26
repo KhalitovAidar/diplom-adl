@@ -27,4 +27,22 @@ public interface DriverRepository extends JpaRepository<Driver, Long> {
         """
     )
     List<Driver> findAvailableDrivers(@Param("tripDate") LocalDate tripDate, @Param("departureTime") LocalTime departureTime);
+
+    @Query(
+        """
+        select d from Driver d
+        where d.id not in (
+            select t.driver.id from Trip t
+            where t.tripDate = :tripDate
+              and t.driver is not null
+              and t.departureTime < :arrivalTime
+              and t.arrivalTime > :departureTime
+        )
+        """
+    )
+    List<Driver> findAvailableByDateAndTime(
+        @Param("tripDate") LocalDate tripDate,
+        @Param("departureTime") LocalTime departureTime,
+        @Param("arrivalTime") LocalTime arrivalTime
+    );
 }

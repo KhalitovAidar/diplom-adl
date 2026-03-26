@@ -7,6 +7,7 @@ import PasswordResetFinish from 'app/modules/account/password-reset/finish/passw
 import PasswordResetInit from 'app/modules/account/password-reset/init/password-reset-init';
 import Register from 'app/modules/account/register/register';
 import Home from 'app/modules/home/home';
+import Dashboard from 'app/modules/dashboard';
 import Login from 'app/modules/login/login';
 import Logout from 'app/modules/login/logout';
 import PrivateRoute from 'app/shared/auth/private-route';
@@ -25,6 +26,14 @@ const AppRoutes = () => {
       <Suspense fallback={loading}>
         <ErrorBoundaryRoutes>
           <Route index element={<Home />} />
+          <Route
+            path="dashboard"
+            element={
+              <PrivateRoute hasAnyAuthorities={[Authority.ADMIN, Authority.USER]}>
+                <Dashboard />
+              </PrivateRoute>
+            }
+          />
           <Route path="login" element={<Login />} />
           <Route path="logout" element={<Logout />} />
           <Route path="account">

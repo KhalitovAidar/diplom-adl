@@ -17,6 +17,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.Map;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.AfterEach;
@@ -464,6 +465,15 @@ class TripResourceIT {
 
         // Validate the database contains one less item
         assertDecrementedRepositoryCount(databaseSizeBeforeDelete);
+    }
+
+    @Test
+    @Transactional
+    void suggestVehicleEndpointShouldBeReachable() throws Exception {
+        var payload = Map.of("routeId", 999999L, "tripDate", "2026-03-26", "departureTime", "08:30:00");
+        restTripMockMvc
+            .perform(post("/api/trips/suggest-vehicle").contentType(MediaType.APPLICATION_JSON).content(om.writeValueAsBytes(payload)))
+            .andExpect(status().isBadRequest());
     }
 
     protected long getRepositoryCount() {

@@ -9,6 +9,7 @@ import jakarta.validation.constraints.*;
 import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.time.Year;
 import java.util.HashSet;
 import java.util.Set;
 import org.hibernate.annotations.Cache;
@@ -53,10 +54,12 @@ public class Vehicle implements Serializable {
     private CapacityType capacity;
 
     @NotNull
+    @Positive
     @Column(name = "passenger_capacity", nullable = false)
     private Integer passengerCapacity;
 
     @NotNull
+    @Positive
     @Column(name = "year", nullable = false)
     private Integer year;
 
@@ -258,6 +261,11 @@ public class Vehicle implements Serializable {
         this.events.remove(event);
         event.setVehicle(null);
         return this;
+    }
+
+    @AssertTrue(message = "Год выпуска не может быть больше текущего года")
+    public boolean isYearValid() {
+        return year == null || year <= Year.now().getValue();
     }
 
     // jhipster-needle-entity-add-getters-setters - JHipster will add getters and setters here

@@ -9,8 +9,17 @@
             <column name="trip_date"/>
         </createIndex>
 
+        <createIndex indexName="idx_trips_status" tableName="trip">
+            <column name="trip_status"/>
+        </createIndex>
+
         <createIndex indexName="idx_trips_vehicle_date" tableName="trip">
             <column name="vehicle_id"/>
+            <column name="trip_date"/>
+        </createIndex>
+
+        <createIndex indexName="idx_trips_driver_date" tableName="trip">
+            <column name="driver_id"/>
             <column name="trip_date"/>
         </createIndex>
 
@@ -22,6 +31,10 @@
         <createIndex indexName="idx_route_stops_route_order" tableName="route_stop">
             <column name="route_id"/>
             <column name="stop_order"/>
+        </createIndex>
+
+        <createIndex indexName="idx_waybills_trip" tableName="trip">
+            <column name="waybill_id"/>
         </createIndex>
     </changeSet>
 </databaseChangeLog>

@@ -2,6 +2,8 @@ package com.transport.system.web.rest;
 
 import com.transport.system.domain.Waybill;
 import com.transport.system.repository.WaybillRepository;
+import com.transport.system.service.WaybillService;
+import com.transport.system.service.dto.WaybillActionRequest;
 import com.transport.system.web.rest.errors.BadRequestAlertException;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
@@ -37,9 +39,11 @@ public class WaybillResource {
     private String applicationName;
 
     private final WaybillRepository waybillRepository;
+    private final WaybillService waybillService;
 
-    public WaybillResource(WaybillRepository waybillRepository) {
+    public WaybillResource(WaybillRepository waybillRepository, WaybillService waybillService) {
         this.waybillRepository = waybillRepository;
+        this.waybillService = waybillService;
     }
 
     /**
@@ -187,6 +191,16 @@ public class WaybillResource {
         return ResponseEntity.noContent()
             .headers(HeaderUtil.createEntityDeletionAlert(applicationName, false, ENTITY_NAME, id.toString()))
             .build();
+    }
+
+    @PostMapping("/{id}/departure")
+    public ResponseEntity<Waybill> registerDeparture(@PathVariable("id") Long id, @Valid @RequestBody WaybillActionRequest request) {
+        return ResponseEntity.ok(waybillService.registerDeparture(id, request.getEventTime(), request.getMileage()));
+    }
+
+    @PostMapping("/{id}/return")
+    public ResponseEntity<Waybill> registerReturn(@PathVariable("id") Long id, @Valid @RequestBody WaybillActionRequest request) {
+        return ResponseEntity.ok(waybillService.registerReturn(id, request.getEventTime(), request.getMileage()));
     }
 
     private <T> void updateIfPresent(Consumer<T> setter, T value) {

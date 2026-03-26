@@ -2,6 +2,7 @@ package com.transport.system.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.transport.system.domain.enumeration.TripStatus;
+import com.transport.system.service.validation.NoOverlapConstraint;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import java.io.Serial;
@@ -20,6 +21,7 @@ import org.hibernate.annotations.CacheConcurrencyStrategy;
 @Table(name = "trip")
 @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
 @SuppressWarnings("common-java:DuplicatedBlocks")
+@NoOverlapConstraint
 public class Trip implements Serializable {
 
     @Serial
@@ -179,6 +181,11 @@ public class Trip implements Serializable {
         this.events.remove(event);
         event.setTrip(null);
         return this;
+    }
+
+    @AssertTrue(message = "Время прибытия должно быть позже времени отправления")
+    public boolean isArrivalAfterDeparture() {
+        return departureTime == null || arrivalTime == null || arrivalTime.isAfter(departureTime);
     }
 
     public Vehicle getVehicle() {

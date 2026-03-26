@@ -27,11 +27,23 @@ const EntitiesMenu = () => {
       <MenuItem icon="asterisk" to="/trip/suggestion">
         Trip Suggestion
       </MenuItem>
+      <MenuItem icon="asterisk" to="/trip/by-date">
+        Trips By Date
+      </MenuItem>
       <MenuItem icon="asterisk" to="/waybill">
         Waybill
       </MenuItem>
       <MenuItem icon="asterisk" to="/event">
         Event
+      </MenuItem>
+      <MenuItem icon="asterisk" to="/vehicle/fleet-status">
+        Fleet Status
+      </MenuItem>
+      <MenuItem icon="asterisk" to="/vehicle/schedule">
+        Vehicle Schedule
+      </MenuItem>
+      <MenuItem icon="asterisk" to="/driver/schedule">
+        Driver Schedule
       </MenuItem>
       {/* jhipster-needle-add-entity-to-menu - JHipster will add entities to the menu here */}
     </>

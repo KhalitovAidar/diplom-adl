@@ -45,6 +45,7 @@ public class Driver implements Serializable {
     private String licenseCategory;
 
     @NotNull
+    @Min(0)
     @Column(name = "experience", nullable = false)
     private Integer experience;
 

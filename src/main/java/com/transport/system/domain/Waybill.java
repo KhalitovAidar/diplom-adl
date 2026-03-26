@@ -180,6 +180,16 @@ public class Waybill implements Serializable {
         return this;
     }
 
+    @AssertTrue(message = "Фактическое возвращение не может быть раньше выезда")
+    public boolean isActualReturnAfterDeparture() {
+        return actualDeparture == null || actualReturn == null || !actualReturn.isBefore(actualDeparture);
+    }
+
+    @AssertTrue(message = "Конечный пробег не может быть меньше начального")
+    public boolean isMileageEndAfterStart() {
+        return mileageStart == null || mileageEnd == null || mileageEnd.compareTo(mileageStart) >= 0;
+    }
+
     // jhipster-needle-entity-add-getters-setters - JHipster will add getters and setters here
 
     @Override

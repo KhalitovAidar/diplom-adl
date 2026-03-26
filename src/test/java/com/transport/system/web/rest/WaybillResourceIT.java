@@ -16,6 +16,7 @@ import jakarta.persistence.EntityManager;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.Map;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicLong;
 import org.junit.jupiter.api.AfterEach;
@@ -446,6 +447,30 @@ class WaybillResourceIT {
 
         // Validate the database contains one less item
         assertDecrementedRepositoryCount(databaseSizeBeforeDelete);
+    }
+
+    @Test
+    @Transactional
+    void registerDepartureAndReturnShouldWork() throws Exception {
+        insertedWaybill = waybillRepository.saveAndFlush(waybill);
+
+        var departure = Map.of("eventTime", Instant.now().truncatedTo(ChronoUnit.MILLIS).toString(), "mileage", 1000);
+        restWaybillMockMvc
+            .perform(
+                post("/api/waybills/{id}/departure", insertedWaybill.getId())
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(om.writeValueAsBytes(departure))
+            )
+            .andExpect(status().isOk());
+
+        var ret = Map.of("eventTime", Instant.now().plusSeconds(3600).truncatedTo(ChronoUnit.MILLIS).toString(), "mileage", 1100);
+        restWaybillMockMvc
+            .perform(
+                post("/api/waybills/{id}/return", insertedWaybill.getId())
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(om.writeValueAsBytes(ret))
+            )
+            .andExpect(status().isOk());
     }
 
     protected long getRepositoryCount() {
